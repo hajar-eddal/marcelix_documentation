@@ -1,83 +1,63 @@
-# [Marcelix] Discovery, Tags, And Moderation
+# Marcelix — Discovery, tags and moderation
 
-This note explains the public product contract for discovery, creator tags, and trust in [Marcelix].
+Marcelix is a creative social network: public work can be discovered, discussed and reused through supported remix workflows. This note explains the public experience rather than undisclosed ranking or moderation implementation.
 
-It focuses on what users can expect from the product rather than the internal tuning behind it.
+## 1. Discovery as participation
 
-## Discovery Goals
+```mermaid
+flowchart LR
+    A[Published creation] --> B[Feed and profile]
+    A --> C[Relevant tags]
+    B --> D[Discover a creative idea]
+    C --> D
+    D --> E[Open original post]
+    E --> F[Supported remix]
+    F --> G[New interpretation]
+    G -->|Publish| A
+```
 
-The discovery system in [Marcelix] has to do three things at once:
+Feeds, tags, follows, creator profiles, comments, saves and other social features connect people with creative ideas. The goal is meaningful discovery and participation, not a promise of impressions or ranking.
 
-- reward strong work
-- give newer creators a real path into the feed
-- prevent the network from collapsing into repetition or low-quality derivative spam
+## 2. Tags as creative collections
 
-That is why [Marcelix] uses multiple public feed surfaces instead of one universal ranking list.
+Tags help group work by theme, medium, format, style or series. A recognizable recurring tag can help visitors find related work and the creators behind it. Creator-originated tag attribution may be displayed where appropriate; public tag surfaces remain subject to editorial and moderation controls.
 
-## Public Discovery Signals
+| Creative series | Example tag concept | Participation idea |
+| --- | --- | --- |
+| Cinematic character portraits | Neon editorial portraits | Bring your own authorized character |
+| Product photography | Futuristic product campaigns | Replace the example product with yours |
+| Animated stories | Miniature fantasy worlds | Adapt the character or visual theme |
+| Fashion | Voxel fashion experiments | Personalize a compatible portrait |
 
-At a public level, [Marcelix] discovery can use signals such as:
+These are example strategies, not actual registered tags or ranking promises.
 
-- followed creators
-- followed tags
-- creative relevance
-- public text context
-- engagement
-- freshness
-- reusable quality
+## 3. Make posts that invite reuse
 
-The exact ranking formula is not the public contract. The important public contract is the behavior of the discovery surfaces.
+Start with a recognizable creative idea. Keep the reusable concept clear while allowing meaningful variation. Publish the strongest result rather than numerous near-duplicates.
 
-## Why Tags Matter
+Use a clear title, a relevant description and focused tags. In public guidance, explain what participants should supply, for example an authorized product photo or character reference. This is guidance for viewers; captions and remix tips do not automatically control Fast Remix.
 
-Tags in [Marcelix] are discovery surfaces, not just labels.
+Where Fast is available, demonstrate the reference-selection experience. Where Studio is supported, explain which edits can benefit from explicit direction. On external social platforms, show an original and two or three different interpretations, then link the original Marcelix post.
 
-They let users:
+## 4. Measure meaningful outcomes
 
-- categorize public work
-- search into a niche
-- follow creative interests directly
-- discover creators through shared themes or formats
+| Public indicator | What it can show | What it does not establish |
+| --- | --- | --- |
+| Views | Attention to a post | Unique users or earnings |
+| Displayed remixes | Observable reuse activity | Paid or settled reward events |
+| Comments and saves | Interest and feedback | Guaranteed distribution |
+| Creator wallet | Actual reward activity and status | Guaranteed future income |
 
-Creator-originated tags matter because they can route attention back to the creator who introduced or established that niche in the network.
+The public feed and reward wallet answer different questions. Never multiply a view counter by a hypothetical payout rate.
 
-That makes tags part of profile growth, not only metadata.
+## 5. Trust, moderation and responsible references
 
-## Tag Attribution
+Use only references you are authorized to use and follow applicable consent and content requirements. Public posts are subject to platform rules and review. Unsafe or prohibited content may be blocked, restricted or removed. A technically accepted upload is not an assurance of permission or publication eligibility.
 
-[Marcelix] can show creator attribution on creator-originated tags where that improves discovery and context.
+Report inappropriate content through the product's available reporting channels. Use private support for account or security concerns. Avoid artificial engagement, spam, coordinated reward manipulation and attempts to bypass restrictions. Specific review signals and ranking weights are not documented here.
 
-That attribution helps users understand who established or shaped a tag inside the network.
+Sources: [Explore](https://www.marcelix.com), [Creator earning guide](https://www.marcelix.com/blog/earn-money-from-ai-creations), [Help](https://www.marcelix.com/help), [Terms](https://www.marcelix.com/terms).
 
-At the same time, [Marcelix] retains editorial control over public tag surfaces so the product can stay useful, safe, and resistant to abuse.
+[Return to README](../README.md) · [Security reporting](../SECURITY.md)
 
-## Moderation And Trust
-
-[Marcelix] uses layered trust and moderation systems across:
-
-- generation inputs
-- public publishing
-- community reporting
-- manual review
-- creator reward and payout safety
-
-Publicly, the important contract is:
-
-- unsafe content can be blocked or limited
-- public content can be reported and reviewed
-- visibility and reward access can be affected by trust and abuse checks
-
-This note stays at the product-contract level rather than documenting the internal tuning behind those systems.
-
-## Why This Doc Stays Abstract
-
-Discovery and moderation are areas where oversharing creates risk.
-
-So this public note describes:
-
-- what the system is trying to achieve
-- what users can generally expect
-
-while intentionally staying above the operational tuning behind those systems.
-
-[Marcelix]: https://www.marcelix.com
+Updated 4 December 2026.
