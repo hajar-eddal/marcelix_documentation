@@ -1,4 +1,4 @@
-# Marcelix — Security and responsible disclosure
+# Marcelix: Security and responsible disclosure
 
 If you believe you discovered a security issue in [Marcelix](https://www.marcelix.com), please report it privately.
 
