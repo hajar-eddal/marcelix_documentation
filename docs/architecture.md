@@ -1,71 +1,88 @@
-# [Marcelix] Architecture
+# Marcelix — Product architecture
 
-This is not a deployment diagram or an implementation manual.
+[Marcelix](https://www.marcelix.com) connects AI creation, social publishing, source-based remixing and creator economics. This note describes its public product contract, not its private implementation or deployment topology.
 
-It is a short design-decisions note for [Marcelix]: why the product is structured around public posts, reusable sources, remix paths, and creator rewards instead of just generation plus export.
+## 1. Creation and publication are different operations
 
-## Design Decision 1: private generation and public post are different objects
+A new generation starts private. The creator can inspect it, regenerate, download, save it to My Assets or deliberately publish it. A public post becomes a network object with its own author, discovery metadata and supported remix paths.
 
-Most AI apps flatten creation into one thing: you generate, then you publish or download the result.
+```mermaid
+flowchart TD
+    A[Create or remix] --> B[Review compatible inputs and quote]
+    B --> C[Submit generation]
+    C --> D{Outcome}
+    D -->|Successful| E[Private result]
+    D -->|Confirmed failure| F[Reserved credits returned]
+    D -->|Uncertain| G[Check existing job]
+    E --> H[Publish]
+    E --> I[Download or save to My Assets]
+    E --> A
+    H --> J[Feed, profile and tags]
+    J --> K[Fast or Studio Remix when supported]
+    K --> B
+```
 
-[Marcelix] splits those states on purpose.
+A failed job delivering no usable result creates no creator reward. An uncertain result is not a reason to submit duplicates; inspect the existing job first.
 
-Private generation is where creators experiment, fail, compare, and iterate. Public posting is where work becomes part of the network. That separation matters because serious creators need room to create privately before anything becomes a public social object.
+## 2. Independent creative permissions
 
-## Design Decision 2: reusable source is not the same thing as a public post
+| Dimension | Product meaning |
+| --- | --- |
+| Private or public | Controls whether a creation becomes visible to others |
+| Studio compatibility | Determines whether a supported editable source-based workflow exists |
+| Fast permission and compatibility | Both creator permission and a suitable reviewed workflow are needed |
+| Prompt visibility | Controls public disclosure of original prompt text |
+| Asset access | Personal references remain separate from the published artifact |
+| Reward eligibility | Determined by the actual successful paid reuse and applicable policy |
 
-Not every public post should automatically become remixable infrastructure.
+A post may be public without supporting Fast. A supported Studio path may still be available. Neither a public caption nor an original prompt automatically becomes the executable Fast instructions.
 
-That is why [Marcelix] keeps a real distinction between:
+## 3. References and operation compatibility
 
-- a post that is public
-- a post that is reusable
+My Assets organizes reusable files into personal categories and collections. Each selected file counts individually against operation limits; an @ mention binds a particular file. Direct uploads do not require creating an asset collection.
 
-Public visibility answers "can people see this?"
+```mermaid
+flowchart LR
+    A[Saved files] --> C[Individual references]
+    B[Direct uploads] --> C
+    C --> D[Operation inputs]
+    E[Model and settings] --> D
+    D --> F{Compatible?}
+    F -->|Yes| G[Price quote]
+    F -->|No| H[Resolve marked inputs]
+    H --> D
+```
 
-Reusable answers "can other creators build from this directly inside the product?"
+When switching models, draft inputs are preserved and incompatible inputs require attention. Reference roles, frames, keyframes, Motion, Edit and audio depend on the selected operation.
 
-Those are different permissions, and separating them makes the product more legible for creators.
+## 4. Provenance and rewards
 
-## Design Decision 3: prompt privacy is separate from remixability
+Consider a lineage A → B → C, where B remixes A and C remixes B. Each published derivative retains its source relationship. A qualifying paid remix of B rewards B's creator, not automatically every ancestor. Publication of the derivative and reward settlement are separate concerns.
 
-In many AI products, remixability and prompt exposure get tangled together.
+| Concern | Public surface |
+| --- | --- |
+| Generation | Private result and job status |
+| Discovery | Public feed, tags, profiles and posts |
+| Reuse | Supported Fast or Studio entry points |
+| Attribution | Direct source relationship |
+| Economics | Pending and available rewards, conversion and transfer status |
 
-[Marcelix] treats them separately.
+## 5. Engineering design constraints
 
-A post can be reusable without forcing the creator to turn the full underlying prompt workflow into a public artifact. That is the product line between:
+These are conceptual correctness requirements for a system of this kind, not claims about private code:
 
-- a work that can be built from
-- a recipe that must become fully visible
+- Preserve authorization boundaries between public output and private references.
+- Keep operation compatibility explicit rather than silently discarding inputs.
+- Distinguish confirmed failure from uncertain completion.
+- Prevent duplicate financial effects when operations are retried.
+- Preserve the provenance of purchased, promotional and converted credits.
+- Reconcile actual generation costs before releasing rewards.
+- Prevent reward value from being spent and withdrawn twice.
 
-That distinction is one of the main reasons remix can exist here without collapsing into pure prompt leakage.
+## Related documentation
 
-## Design Decision 4: rewards are downstream of paid reuse, not upstream of attention
+[Main README](../README.md) · [Rewards and payouts](./rewards-and-payouts.md) · [Prompt privacy and model layers](./prompt-privacy-and-model-layers.md) · [Discovery and moderation](./discovery-tags-and-moderation.md)
 
-[Marcelix] is not trying to pay creators for vague engagement or raw views.
+Public references: [Help](https://www.marcelix.com/help), [My Assets guide](https://www.marcelix.com/blog/use-my-assets-to-create-faster), [Prompt vs. edit direction](https://www.marcelix.com/blog/prompt-vs-edit-direction).
 
-The product is designed so that creator upside appears when a piece of reusable work causes valid downstream paid reuse inside the network. That keeps the reward layer tied to actual creation flow rather than to generic social noise.
-
-## The Main Line Between Public And Private
-
-The simplest design line in [Marcelix] is this:
-
-some objects belong to the creator's private workflow, and some become public network surfaces.
-
-That line is what keeps the product understandable.
-
-| Object | Public surface | Private surface |
-| --- | --- | --- |
-| Private generation | None | Creator draft and generation context |
-| Public post | Feed, profile, post page | Internal generation metadata |
-| Reusable source | Remix entry point and public post state | Hidden prompt baseline and private context |
-| Reward value | Creator-facing totals and actions | Internal ledger detail and funding linkage |
-| Payout request | Creator-facing request status | Provider submission detail and review history |
-
-## Why This Repo Stays At The Product Layer
-
-[Marcelix] is happy to document the creator-facing contract publicly.
-
-This repo is meant to help users and technical readers understand the shape of the product, not to publish the operational implementation behind it.
-
-[Marcelix]: https://www.marcelix.com
+Updated 4 December 2026. Live product behavior and policies take precedence.
