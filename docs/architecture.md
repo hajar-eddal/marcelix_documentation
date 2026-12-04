@@ -1,4 +1,4 @@
-# Marcelix — Product architecture
+# Marcelix: Product architecture
 
 [Marcelix](https://www.marcelix.com) connects AI creation, social publishing, source-based remixing and creator economics. This note describes its public product contract, not its private implementation or deployment topology.
 
