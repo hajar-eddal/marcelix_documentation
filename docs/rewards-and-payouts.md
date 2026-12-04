@@ -50,8 +50,37 @@ Suppose a creative concept averages **$0.40 per qualifying paid remix**. This hy
 | 1,000 | $400 |
 | 10,000 | $4,000 |
 | 100,000 | $40,000 |
+| 1,000,000 | $400,000 |
+| 5,000,000 | $2,000,000 |
+| 10,000,000 | $4,000,000 |
+| 17,500,000 | **$7,000,000** |
 
 Actual earnings may be lower, higher or zero; demand and paid participation are not guaranteed. These figures exclude withdrawal fees, corrections and taxes.
+
+### The $7 million scale illustration
+
+What would it take for a creator or a portfolio of creations to accumulate $7 million in rewards? At a hypothetical average of $0.40 per qualifying paid remix:
+
+$
+17{,}500{,}000 \times \$0.40=\$7{,}000{,}000
+$
+
+```mermaid
+xychart-beta
+    title "Hypothetical creator reward scaling — millions of USD"
+    x-axis ["1M", "5M", "10M", "17.5M"]
+    y-axis "Rewards (USD millions)" 0 --> 7
+    bar [0.4, 2, 4, 7]
+```
+
+| Average reward per eligible paid remix | Paid remixes needed to reach $7M |
+| ---: | ---: |
+| $0.10 | 70,000,000 |
+| $0.20 | 35,000,000 |
+| $0.40 | 17,500,000 |
+| $0.80 | 8,750,000 |
+
+This is a mathematical scale illustration, not an actual payout, a forecast, an estimated conversion rate, or a claim that any creator has reached this amount. It extrapolates the $0.40 illustrative average in the [public earning guide](https://www.marcelix.com/blog/earn-money-from-ai-creations). Every counted remix must be successful, eligible and funded by qualifying purchased credits; its actual reward is calculated individually from positive distributable profit. Gross creator rewards are shown before applicable fees, corrections and taxes. Views and free remixes do not count toward this scenario.
 
 ## 4. From reward to available balance
 
