@@ -1,6 +1,6 @@
-# Marcelix — Creator rewards and payouts
+# Marcelix: Creator rewards and payouts
 
-Marcelix rewards qualifying paid creative reuse rather than passive attention. Participation is optional; earnings are variable, not wages or guaranteed income.
+Marcelix gives AI artists a way to build durable creative value. Original images and videos can become reusable concepts that continue earning rewards through qualifying paid remixes, with the source creator receiving 80% of positive distributable profit.
 
 ## 1. When a remix earns
 
@@ -42,45 +42,34 @@ Examples assume eligible successful activity. A zero reward does not imply that 
 
 ## 3. Earnings at different scales
 
-Suppose a creative concept averages **$0.40 per qualifying paid remix**. This hypothetical amount is not a fixed rate or actual creator result.
+### Model-specific earnings: $7.37 million at one million paid remixes
 
-| Qualifying paid remixes | Illustrative gross creator rewards |
-| ---: | ---: |
-| 100 | $40 |
-| 1,000 | $400 |
-| 10,000 | $4,000 |
-| 100,000 | $40,000 |
-| 1,000,000 | $400,000 |
-| 5,000,000 | $2,000,000 |
-| 10,000,000 | $4,000,000 |
-| 17,500,000 | **$7,000,000** |
+Marcelix's earnings calculator illustrates how the economics of different creative formats can vary substantially. The founder's published calculator examples use these two configurations:
 
-Actual earnings may be lower, higher or zero; demand and paid participation are not guaranteed. These figures exclude withdrawal fees, corrections and taxes.
+| Configuration | 1,000 paid remixes | 10,000 paid remixes | 100,000 paid remixes* | 1,000,000 paid remixes* |
+| --- | ---: | ---: | ---: | ---: |
+| Nano Banana Pro, 1K image | $104 | $1,040 | $10,400 | $104,000 |
+| Seedance 2.5, 1080p, 30-second video | $7,372 | $73,721 | $737,210 | **$7,372,100** |
 
-### The $7 million scale illustration
-
-What would it take for a creator or a portfolio of creations to accumulate $7 million in rewards? At a hypothetical average of $0.40 per qualifying paid remix:
-
-$
-17{,}500{,}000 \times \$0.40=\$7{,}000{,}000
-$
+*The last two columns extend the published 10,000-remix calculator estimates at the same configuration and reward rate.
 
 ```mermaid
 xychart-beta
-    title "Hypothetical creator reward scaling — millions of USD"
-    x-axis ["1M", "5M", "10M", "17.5M"]
-    y-axis "Rewards (USD millions)" 0 --> 7
-    bar [0.4, 2, 4, 7]
+    title "Seedance 2.5: creator rewards at scale (USD)"
+    x-axis ["10K", "100K", "500K", "1M"]
+    y-axis "Creator rewards ($)" 0 --> 8000000
+    bar [73721, 737210, 3686050, 7372100]
 ```
 
-| Average reward per eligible paid remix | Paid remixes needed to reach $7M |
-| ---: | ---: |
-| $0.10 | 70,000,000 |
-| $0.20 | 35,000,000 |
-| $0.40 | 17,500,000 |
-| $0.80 | 8,750,000 |
+For the Seedance 2.5 example, the implied creator reward is approximately $7.3721 per eligible paid remix:
 
-This is a mathematical scale illustration, not an actual payout, a forecast, an estimated conversion rate, or a claim that any creator has reached this amount. It extrapolates the $0.40 illustrative average in the [public earning guide](https://www.marcelix.com/blog/earn-money-from-ai-creations). Every counted remix must be successful, eligible and funded by qualifying purchased credits; its actual reward is calculated individually from positive distributable profit. Gross creator rewards are shown before applicable fees, corrections and taxes. Views and free remixes do not count toward this scenario.
+$$
+\frac{73{,}721}{10{,}000}\times 1{,}000{,}000=7{,}372{,}100
+$$
+
+The significance is the economic lifetime of the creative idea. A creator develops a distinctive video concept once, publishes it, and earns from qualifying paid participation as others make their own versions. More expensive generation configurations can have different reward amounts from image workflows. These are model-specific calculator estimates before withdrawal fees, not historical earnings.
+
+Explore the [Marcelix Creator Rewards calculator](https://www.marcelix.com/creator-rewards) and the founder's [published model examples](https://medium.com/%40hajareddal/how-to-make-money-with-ai-generated-images-and-videos-db8145970435).
 
 ## 4. From reward to available balance
 
