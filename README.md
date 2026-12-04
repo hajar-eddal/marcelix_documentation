@@ -274,6 +274,76 @@ For example, 1,000 qualifying remixes each producing an illustrative $0.16 rewar
 
 Source of policy: [Creator Rewards Policy](https://www.marcelix.com/creator-rewards-policy). Previously accepted generations and historical balances retain their applicable original terms.
 
+
+### Where every dollar goes
+
+The following diagram illustrates a qualifying remix with $1.00 of eligible purchased-credit revenue and $0.20 of actual generation cost.
+
+```mermaid
+pie showData
+    title Example allocation of $1.00 eligible revenue
+    "Creator earnings" : 48
+    "Marcelix profit share" : 12
+    "AI generation cost" : 20
+    "Payment and operations allowance" : 20
+```
+
+**$0.48 for the creator, $0.12 for Marcelix from the $0.60 positive distributable profit.** The remaining $0.40 accounts for the illustrative generation cost and applicable allowance.
+
+### What could repeated paid remixes earn?
+
+Imagine a creative format that produces an average creator reward of **$0.40 per qualifying paid remix**. This is an illustrative scenario from the [Marcelix earning guide](https://www.marcelix.com/blog/earn-money-from-ai-creations), not a fixed payout rate.
+
+```mermaid
+xychart-beta
+    title "Illustrative creator rewards at $0.40 per qualifying remix"
+    x-axis ["100", "250", "500", "750", "1000"]
+    y-axis "USD rewards" 0 --> 400
+    bar [40, 100, 200, 300, 400]
+```
+
+| Qualifying paid remixes | Illustrative rewards before fees and adjustments |
+| ---: | ---: |
+| 100 | $40 |
+| 1,000 | $400 |
+| 10,000 | $4,000 |
+| 100,000 | $40,000 |
+| 1,000,000 | $400,000 |
+
+These figures illustrate multiplication, **not actual earnings, expected demand, a guaranteed rate or an income forecast**. A million views is not a million paid remixes. Actual rewards depend on eligible revenue, actual generation cost, successful reuse and settlement; they can be zero.
+
+### From a creative idea to a creator business
+
+| Step | Practical action |
+| --- | --- |
+| 1. Pick a repeatable concept | Create a portrait effect, product scene, fashion treatment or short video idea that works with different subjects. |
+| 2. Design for participation | Make the fixed visual concept recognizable and the intended replaceable elements clear. |
+| 3. Validate the remix experience | Check the actual available workflow. Use Studio for precise edit instructions and Fast when the source supports it. |
+| 4. Publish the best example | Use a descriptive title, relevant tags and a short explanation of what viewers can personalize. |
+| 5. Promote the original source | Share a short original-to-remix demonstration on TikTok, Reels or YouTube Shorts, linking the original Marcelix post. |
+| 6. Build a creative series | Repeat a recognizable visual direction with distinct, useful variations instead of publishing near-identical outputs. |
+| 7. Learn from participation | Compare observed remixes and actual wallet rewards, not just views. Improve ideas that people genuinely want to reuse. |
+
+**Example — personalized fashion effect:** publish a distinctive voxel-fashion portrait. Show two or three different interpretations using authorized portraits, then invite viewers to personalize the original through its supported remix path. A creator-facing caption can explain which reference to select, but it does not automatically determine Fast Remix's execution instructions.
+
+For repeatable creative work, keep a focused library of authorized references in My Assets. Review the generation quote and use a lower-cost test where appropriate before committing to a more expensive output. This is a way to reduce unnecessary spending, not a guarantee of profitable results.
+
+### Withdraw or reinvest?
+
+```mermaid
+flowchart TD
+    A["Eligible available rewards: 10,000 reward credits ($100)"] --> B{Choose one use}
+    B -->|Reinvest| C["10,000 generation credits"]
+    B -->|Request transfer| D["$100 gross reward deduction"]
+    D --> E["$3 estimated Marcelix transfer fee"]
+    D --> F["$97 estimated Whop balance credit"]
+    F --> G[Separate external withdrawal subject to Whop terms]
+```
+
+This example assumes the current 3% estimated transfer fee. Conversion and withdrawal are alternative uses of the same balance, not two payments. External fees, taxes, account eligibility, review and availability may apply. A confirmed Whop transfer is not proof of bank receipt.
+
+Read more: [Creator earnings and payouts](./docs/rewards-and-payouts.md) · [Creator growth and discovery](./docs/discovery-tags-and-moderation.md) · [Official earning guide](https://www.marcelix.com/blog/earn-money-from-ai-creations) · [First post to bank account](https://www.marcelix.com/blog/from-your-first-ai-post-to-your-bank-account).
+
 ## 10 — Financial state and failure semantics
 
 A creative economy needs more than a formula. Generations, purchased-credit balances, reward conversion and external transfers can complete at different times. A correct product must distinguish uncertain outcomes from confirmed outcomes.
@@ -373,14 +443,14 @@ Engineering priorities for continued development include architecture clarity, s
 
 ## 14 — Documentation index
 
-The supplementary notes in this repository describe earlier design decisions. Where they differ from this README or live policy, consult the current public product documentation first.
+The supplementary notes in this repository describe the current public workflows, design principles and creator guidance in more detail. Live product policies and in-product availability take precedence.
 
 | Repository document | Subject |
 | --- | --- |
 | [Architecture](./docs/architecture.md) | Conceptual product architecture |
-| [Rewards and payouts](./docs/rewards-and-payouts.md) | Creator economics and payout design — legacy details may differ |
-| [Discovery, tags and moderation](./docs/discovery-tags-and-moderation.md) | Social discovery and moderation |
-| [Prompt privacy and model layers](./docs/prompt-privacy-and-model-layers.md) | Creative privacy and model abstraction |
+| [Rewards and payouts](./docs/rewards-and-payouts.md) | Current profit sharing, payout lifecycle and creator earning examples |
+| [Discovery, tags and moderation](./docs/discovery-tags-and-moderation.md) | Social discovery, creator growth tips and moderation |
+| [Prompt privacy and model layers](./docs/prompt-privacy-and-model-layers.md) | Creative privacy, reference workflows and model abstraction |
 | [Security](./SECURITY.md) | Security reporting |
 | [License](./LICENSE) | Repository permissions |
 
