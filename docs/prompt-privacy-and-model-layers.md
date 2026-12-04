@@ -1,4 +1,4 @@
-# Marcelix — Prompt privacy, references and model layers
+# Marcelix: Prompt privacy, references and model layers
 
 Marcelix combines multiple external AI models with a unified creative workflow. This document describes user-facing controls and privacy boundaries, not internal model routing or confidential implementation.
 
@@ -64,7 +64,7 @@ Media type, resolution, duration, audio and reference limits depend on model and
 
 ## 5. Model catalog and pricing
 
-Marcelix displays recognizable provider model names instead of claiming to train its own foundation models. Models and capabilities evolve; the [live model catalog](https://www.marcelix.com/models) and the actual Create interface are authoritative. The dated model snapshot in the [main README](../README.md#11--model-independent-creative-experience) is not a compatibility matrix.
+Marcelix displays recognizable provider model names instead of claiming to train its own foundation models. Models and capabilities evolve; the [live model catalog](https://www.marcelix.com/models) and the actual Create interface are authoritative. The dated model snapshot in the [main README](../README.md) is not a compatibility matrix.
 
 Use the exact quote shown for your selected model and inputs. A short or lower-resolution test may be useful when supported, but it is not always cheaper across different operations. Do not repeatedly submit a job with an uncertain outcome.
 
