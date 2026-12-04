@@ -1,117 +1,111 @@
-# [Marcelix] Rewards And Payouts
+# Marcelix — Creator rewards and payouts
 
-This note explains the public contract for Creator Rewards in [Marcelix].
+Marcelix rewards qualifying paid creative reuse rather than passive attention. Participation is optional; earnings are variable, not wages or guaranteed income.
 
-It is written for creators who want to understand how reward value behaves, when it can turn into credits or payout value, and where the limits are.
+## 1. When a remix earns
 
-## Program Positioning
+A successful remix must use eligible purchased-credit funding, remix another creator's published work and satisfy the applicable rules. Free welcome credits, historical promotional bonuses and converted reward credits do not generate new reward entitlement. Self-remixes, failed jobs and invalid or refunded payments do not qualify.
 
-Creator Rewards in [Marcelix] are:
+Purchased credits are consumed before promotional credits in the current flow. For mixed funding, only eligible purchased revenue counts while the entire actual generation cost is deducted.
 
-- optional
-- tied to eligible paid remix activity
-- subject to settlement, review, correction, and provider constraints
+## 2. Profit sharing
 
-They are not:
+Let $R$ be eligible purchased-credit revenue and $C$ actual AI generation cost, both in USD.
 
-- wages
-- employment compensation
-- guaranteed income
-- a promise that every remix event becomes immediate cash
+$$
+P=\max(0,0.8R-C)
+$$
 
-## Frequently Misunderstood
+$$
+W_{\mathrm{creator}}=0.8P,\qquad W_{\mathrm{platform}}=0.2P
+$$
 
-The three biggest misunderstandings are usually:
+The first 20% of eligible revenue is an allowance for payment and operations. The remaining positive margin after generation cost is split 80:20. The creator receives 80% of that margin, **not 80% of gross sales**.
 
-- rewards are not per-view or per-like; they come from eligible paid remix activity
-- private drafts and non-reusable public posts do not create creator reward value
-- converting reward value into credits is separate from requesting payout
+```mermaid
+flowchart LR
+    A["$1 eligible revenue"] --> B["$0.20 allowance"]
+    A --> C["$0.20 AI cost (example)"]
+    A --> D["$0.60 positive profit"]
+    D --> E["$0.48 creator"]
+    D --> F["$0.12 Marcelix"]
+```
 
-## What Generally Creates Reward Value
+| Eligible revenue | Actual AI cost | Creator reward | Platform share |
+| ---: | ---: | ---: | ---: |
+| $1.00 | $0.20 | $0.48 | $0.12 |
+| $1.00 | $0.60 | $0.16 | $0.04 |
+| $1.00 | $0.80 | $0 | $0 |
+| $1.00 | $1.10 | $0 | $0 |
 
-At a public level, reward value is created when:
+Examples assume eligible successful activity. A zero reward does not imply that the underlying generation has no cost.
 
-- a public reusable source is remixed inside [Marcelix]
-- the remixer is not the original source creator
-- the remix uses paid credit value that qualifies for creator funding
-- the activity remains valid through settlement and review
+## 3. Earnings at different scales
 
-The creator-facing rule is simple:
+Suppose a creative concept averages **$0.40 per qualifying paid remix**. This hypothetical amount is not a fixed rate or actual creator result.
 
-> rewards attach to the reusable source that was actually remixed
+| Qualifying paid remixes | Illustrative gross creator rewards |
+| ---: | ---: |
+| 100 | $40 |
+| 1,000 | $400 |
+| 10,000 | $4,000 |
+| 100,000 | $40,000 |
 
-## Illustrative Example
+Actual earnings may be lower, higher or zero; demand and paid participation are not guaranteed. These figures exclude withdrawal fees, corrections and taxes.
 
-Imagine Creator A publishes a reusable landscape-style post.
+## 4. From reward to available balance
 
-Creator B finds it, remixes it directly inside [Marcelix], and uses paid credits for that remix.
+```mermaid
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Available: Seven days and final cost confirmed
+    Pending --> Adjusted: Valid correction
+    Available --> Converted: Use for generation
+    Available --> Held: Confirm transfer request
+    Held --> TransferredToWhop: Confirmed processing
+    Held --> Available: Released if appropriate
+    Available --> Adjusted: Applicable reversal
+    Converted --> [*]
+    TransferredToWhop --> [*]
+```
 
-If the remix stays valid through the normal settlement path, Creator A's reward wallet receives value from that downstream paid reuse.
+A pending reward is not immediately usable. The minimum seven-day period, final billing confirmation and any required review must be satisfied. Refunds, disputes and policy corrections may affect balances, including amounts already used.
 
-That is the core mechanic: not views, not reposts, not vague engagement, but direct in-product reuse that remains valid.
+## 5. Two uses of one balance
 
-## What Usually Does Not Count
+| | Convert for creation | Transfer to Whop |
+| --- | --- | --- |
+| Value | One reward credit represents $0.01 | Same reward value |
+| Conversion | 1:1 to generation credits | Minimum 2,500 available reward credits ($25) |
+| Example: 2,500 reward credits | 2,500 generation credits | $25 before fees |
+| Result | Cannot later be cashed out or generate new rewards | Subject to account readiness, quote and review |
 
-These common cases do not create stable withdrawable reward value:
+Historical reward points remain separately governed by their original terms.
 
-- self-remixes
-- private drafts
-- non-reusable public posts
-- promo-only activity
-- refunded, disputed, or reversed funding
-- activity paused for abuse, risk, or compliance review
+## 6. Whop transfer and external withdrawal
 
-## Settlement Principle
+1. Open Creator Rewards and choose the withdrawal setup. Connect your own Whop account even if your earnings are zero.
+2. Complete required verification on Whop's secure pages. Never send identity documents or bank details to support.
+3. Check the available balance, verified email, account readiness and transfer availability.
+4. Choose whole reward credits, review the quote and explicitly confirm once.
+5. Track the request while funds are held and reviewed. Only one request may be open.
+6. After confirmed transfer, check the connected Whop balance and separately request an available external withdrawal.
 
-[Marcelix] treats rewards as a settlement problem, not an instant engagement bonus.
+The current estimated transfer fee is 3%, rounded up to a cent. At $25 the illustrative fee is $0.75 and the amount reaching Whop is $24.25, before separate external withdrawal fees. The actual receipt records processed amounts; the accepted reward deduction does not increase.
 
-That means:
+The 2–4 business day review and processing target is not a guarantee. Country support, verification, fees and bank arrival depend on Whop and the destination. A transfer to Whop is not a completed bank deposit.
 
-- reward value is created before it becomes usable
-- usable value can later be corrected if the underlying funding is reversed
-- payout access depends on both product state and provider reality
+## 7. Practical creator tips
 
-Creators can view the live public rules, current reward lanes, waiting windows, and payout thresholds in the product and policy surfaces.
+- Make designs people can personalize with their own authorized images or products.
+- Demonstrate different versions and link the original post when sharing on Shorts, Reels or TikTok.
+- Explain what reference to upload and what the remix is intended to change.
+- Compare actual remix activity, not views alone. Check real settled reward values before estimating income.
+- Never self-remix, coordinate artificial activity or treat free credits as cash-generating funding.
+- Decide deliberately whether to reinvest available rewards or request a transfer.
 
-## Conversion And Cashout
+Official sources: [Rewards policy](https://www.marcelix.com/creator-rewards-policy), [Help](https://www.marcelix.com/help), [Earning guide](https://www.marcelix.com/blog/earn-money-from-ai-creations), [Whop guide](https://www.marcelix.com/blog/creator-rewards-and-whop-payments), [First post to bank account](https://www.marcelix.com/blog/from-your-first-ai-post-to-your-bank-account).
 
-Eligible reward value can generally be used in two ways:
+[Return to README](../README.md)
 
-- converted into Marcelix credits
-- submitted for payout when the account is eligible and the request passes platform and provider requirements
-
-Cash redemption depends on things such as:
-
-- cleared reward value
-- minimum thresholds
-- payout destination readiness
-- account standing
-- review and reserve checks
-- provider availability
-
-## Corrections And Reversals
-
-If an underlying paid purchase is later refunded, disputed, reversed, or otherwise invalidated, [Marcelix] can:
-
-- remove linked unused paid credits
-- reverse linked reward value
-- apply negative adjustments where already-processed value needs correction
-- restrict further conversion or payout until the balance is resolved
-
-This is part of keeping the system financially safe, not a special-case exception.
-
-## Provider Reality
-
-[Marcelix] supports creator payout through a provider-backed payout flow, but provider reality still matters.
-
-That means:
-
-- not every region or destination is guaranteed supported
-- payout access can be limited by provider, policy, risk, or compliance constraints
-- provider-side outcomes can affect whether a payout request proceeds, pauses, or fails
-
-## Why This Note Stays High Level
-
-The goal of this note is to define the creator-facing contract clearly enough to build trust without turning the repo into a payout operations manual.
-
-[Marcelix]: https://www.marcelix.com
+Updated 4 December 2026. Current live rules and accepted quotes govern actual transactions.
