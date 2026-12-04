@@ -1,38 +1,39 @@
-# Security
+# Marcelix — Security and responsible disclosure
 
-If you believe you found a security issue related to [Marcelix], please report it privately.
+If you believe you discovered a security issue in [Marcelix](https://www.marcelix.com), please report it privately.
 
-## How To Report
+## Reporting
 
-Private reporting paths:
+- [Marcelix Support](https://www.marcelix.com/support)
+- [support@marcelix.com](mailto:support@marcelix.com)
 
-- <a href="https://www.marcelix.com/support">marcelix.com/support</a>
-- <a href="mailto:support@marcelix.com">support@marcelix.com</a>
+Include a short description, affected page or flow, minimal steps to reproduce, expected and observed behavior, relevant timestamps or job references, and a way to contact you. Redact credentials, personal information and sensitive logs.
 
-Please include:
+## Relevant concerns
 
-- a short description of the issue
-- the affected page or flow
-- steps to reproduce
-- screenshots or logs if they help
-- your contact information for follow-up
+- Account access and authorization
+- Exposure of private generations, reference files or hidden prompts
+- Media access-control issues
+- Credit balances, reward conversion and payout integrity
+- Billing or generation state inconsistencies
 
-## Please Do Not
+This is a reporting policy, not an invitation to perform intrusive tests against production or other users.
 
-- post live exploit details publicly before the issue is reviewed
-- include real customer secrets, payment credentials, or personal data you do not own
-- run destructive tests against production accounts or infrastructure
+## Please do not
 
-## Scope
+- Access, alter or download other users' private data.
+- Run destructive or high-volume tests against production.
+- Post exploit details before the issue has been reviewed.
+- Include passwords, API keys, payment credentials or third-party personal information in a report.
 
-Relevant issues include:
+Use your own account and the minimum evidence needed to explain a concern. Do not submit repeated financial or generation requests to demonstrate an uncertain outcome.
 
-- account access bugs
-- authorization or data-exposure bugs
-- payout or billing flow bugs
-- prompt or private-content exposure
-- media access-control issues
+## Payment and identity information
 
-Best-effort review and response timing depends on severity and reproducibility.
+Current supported payment and creator-transfer workflows use Whop. Complete required identity and bank verification on its secure hosted pages; do not send identity documents, card details, passwords or security codes to Marcelix support. For an uncertain payment or generation, share the relevant reference number and check the existing status.
 
-[Marcelix]: https://www.marcelix.com
+Reports receive best-effort review depending on severity and reproducibility. No fixed response time, bounty or authorization for intrusive testing is implied.
+
+[Help](https://www.marcelix.com/help) · [Privacy](https://www.marcelix.com/privacy) · [Return to README](./README.md)
+
+Updated 4 December 2026.
