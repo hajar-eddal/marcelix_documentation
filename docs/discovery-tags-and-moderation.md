@@ -1,8 +1,10 @@
-# Marcelix — Discovery, tags and moderation
+# Marcelix: Discovery, tags and moderation
 
 Marcelix is a creative social network: public work can be discovered, discussed and reused through supported remix workflows. This note explains the public experience rather than undisclosed ranking or moderation implementation.
 
 ## 1. Discovery as participation
+
+The creator-first vision is to give original AI art a continuing life: a distinctive idea can become a recurring creative world, reach new audiences through derivatives and build a community that recognizes its author. Followable tags and creator profiles connect that work over time. Read [the founder's vision](https://www.marcelix.com/blog/why-marcelix-was-built).
 
 ```mermaid
 flowchart LR
